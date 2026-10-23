@@ -4,32 +4,12 @@
       "year": 2026,
       "trips": [
         {
-          "href": "trips/2026/yunnan_261121_261220.html",
-          "flag": "🇨🇳",
-          "country": "中国",
-          "duration": "旅居",
-          "type": "自驾",
-          "title": "云南 2026/11/21–2026/12/20",
-          "summary": "11/21 乘 HO1945 从深圳飞丽江，06:40 宝安起飞，09:25 到三义，入住后下午去玉龙雪山和蓝月谷。工作日 7 点到 3 点上班，下班后出门。11/29 经沙溪古镇去大理，12/6 晚饭后去腾冲；12/13 白天芒市，晚上飞西双版纳洲际。12/20 野象谷后还车，20:30 乘 CZ5126 从嘎洒飞深圳，22:45 到宝安。",
-          "published": true
-        },
-        {
-          "href": "trips/2026/dubbo_261031_261104.html",
+          "href": "trips/2026/hunter_valley_261030_261101.html",
           "flag": "🇦🇺",
           "country": "澳大利亚",
           "duration": "短途",
           "type": "自驾",
-          "title": "Dubbo 2026/10/31–2026/11/04",
-          "summary": "Chatswood 出发，经 Blue Mountains 和 Mudgee，Dubbo 看动物园与市区，11 月 3 日住 Zoofari Lodge，返程经 Orange、Bathurst 回家。",
-          "published": true
-        },
-        {
-          "href": "trips/2026/hunter_valley_261023_261025.html",
-          "flag": "🇦🇺",
-          "country": "澳大利亚",
-          "duration": "短途",
-          "type": "自驾",
-          "title": "Hunter Valley 2026/10/23–2026/10/25",
+          "title": "Hunter Valley 2026/10/30–2026/11/01",
           "summary": "周五晚饭后从 Chatswood 北上，住 voco Kirkton Park。周六上午品酒、酒庄午餐，下午 Anna Bay 沙滩后南下，住 Crowne Plaza Terrigal Pacific；周日 Glenworth Valley 骑马后下午回家。",
           "published": true
         },
