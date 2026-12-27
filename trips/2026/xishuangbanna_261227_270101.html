@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <script src="../../js/trip-route.js"></script>
+    <title>西双版纳 2026/12/27–2027/01/01</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="../../css/tokens.css">
+    <link rel="stylesheet" href="../../css/tags.css">
+    <link rel="stylesheet" href="../../css/trip.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../../js/color.js"></script>
+    <script src="../../js/trip-model.js"></script>
+    <script src="../../js/trip-render.js"></script>
+    <script src="../../js/trip-routing.js"></script>
+</head>
+<body>
+    <div class="page">
+        <header class="trip-head">
+            <nav class="site-nav" aria-label="站点导航">
+                <a class="back-home" href="../../index.html" target="_top" title="返回主页"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.4 2.2 7.2V13.4h4.1V9.3h3.4v4.1h4.1V7.2L8 2.4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="back-home-label">返回主页</span></a>
+            </nav>
+            <div class="trip-head-main">
+                <div class="trip-line">
+                    <h1>西双版纳 2026/12/27–2027/01/01</h1>
+                    <p class="kicker"><span class="kicker-place">
+                    <span class="trip-tag trip-tag--flag">🇨🇳</span>
+                    <span class="kicker-label">2026 · 中国</span>
+                </span>
+                <span class="trip-tag">短途</span>
+                <span class="trip-tag">自驾</span>
+                    </p>
+                </div>
+                <div class="stat-scroller">
+                    <button type="button" class="stat-arrow" data-dir="-1" aria-label="更靠前的特色" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.6 2.2 4 6l3.6 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="stats"><span class="stat">星光夜市</span>
+                <span class="stat">中科院植物园</span>
+                <span class="stat">傣族园</span>
+                <span class="stat">野象谷</span>
+                <span class="stat">曼养广花卉园</span>
+                <span class="stat">基诺山徒步</span>
+                <span class="stat">曼贺纳</span>
+                <span class="stat">跨年</span>
+                    </div>
+                    <button type="button" class="stat-arrow" data-dir="1" aria-label="更靠后的特色" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.4 2.2 8 6l-3.6 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+            </div>
+        </header>
+        <section class="overview" aria-label="行程总览">
+            <div class="card map-card">
+                <div id="map" role="application" aria-label="西双版纳行程地图"></div>
+            </div>
+            <div class="card side">
+                <div class="day-scroller">
+                    <button type="button" class="day-arrow" data-dir="-1" aria-label="更早的日期" hidden>
+                        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.6 2.2 4 6l3.6 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <nav class="day-tabs" id="dayTabs" aria-label="选择日期"></nav>
+                    <button type="button" class="day-arrow" data-dir="1" aria-label="更晚的日期" hidden>
+                        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.4 2.2 8 6l-3.6 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+                <div class="day-summary" id="daySummary"></div>
+                <ol class="glance" id="glance"></ol>
+                <p class="route-stat" id="routeStat">正在规划当日路线…</p>
+            </div>
+        </section>
+        <section class="detail" aria-label="当日详细安排">
+            <div class="detail-head">
+                <div class="detail-heading">
+                    <h2 id="detailTitle"></h2>
+                    <p class="detail-note" id="detailNote"></p>
+                </div>
+                <button type="button" class="detail-expand" id="detailExpand" aria-expanded="false">展开</button>
+            </div>
+            <div class="detail-scroll">
+                <ol class="timeline" id="itinerary"></ol>
+                <p class="hint">全程连住西双版纳云投喜来登大酒店，落地嘎洒机场租车自驾。路线按 OSRM 驾驶估算，实际以当地路况为准。</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const days = TripModel.prepareDays([
+            {
+                date: "12/27",
+                weekday: "周日",
+                title: "抵达租车，红牙象与星光夜市文创园，喜来登入住",
+                meta: "中午落地取车 · 13:00 红牙象 · 文创园咖啡 · 喜来登民俗表演 · 18:00 牛魔王牛肉火锅",
+                color: "var(--route-1)",
+                zoom: 13,
+                stops: [
+                    {
+                        name: "西双版纳嘎洒国际机场",
+                        time: "中午抵达",
+                        lat: 21.9739, lng: 100.7596,
+                        activities: [
+                            { time: "中午", text: "抵达西双版纳，机场办理租车取车" }
+                        ]
+                    },
+                    {
+                        name: "红牙象",
+                        time: "13:00 午餐",
+                        drive: "驾驶约 20 分钟",
+                        lat: 22.0110, lng: 100.8180,
+                        activities: [
+                            { time: "13:00", text: "吃红牙象傣味午餐" }
+                        ],
+                        note: "告庄西双景片区"
+                    },
+                    {
+                        name: "星光夜市文创园",
+                        time: "午后",
+                        kind: "highlight",
+                        drive: "告庄附近",
+                        lat: 22.0135, lng: 100.8215,
+                        activities: [
+                            { time: "饭后", text: "逛星光夜市文创园，坐下来喝一杯咖啡" }
+                        ]
+                    },
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "下午入住 · 17:30 表演",
+                        kind: "stay",
+                        drive: "驾驶约 25 分钟",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "下午", text: "办理 check-in，回房稍作收拾休息" },
+                            { time: "17:30", text: "下楼看酒店的民俗表演" }
+                        ],
+                        note: "景洪市嘎洒旅游小镇 · 连住五晚"
+                    },
+                    {
+                        name: "牛魔王牛肉火锅",
+                        time: "18:00 晚餐",
+                        drive: "驾驶约 20 分钟",
+                        lat: 22.0055, lng: 100.8025,
+                        activities: [
+                            { time: "18:00", text: "吃牛魔王牛肉火锅" }
+                        ]
+                    },
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "晚上回到",
+                        kind: "stay",
+                        drive: "驾驶约 20 分钟",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "晚上", text: "回酒店休息，次日早起去植物园" }
+                        ]
+                    }
+                ]
+            },
+            {
+                date: "12/28",
+                weekday: "周一",
+                title: "中科院热带植物园与傣族园，晚上逛街",
+                meta: "08:00 出发 · 09:30 私人导游讲解 · 12:00 午饭 · 14:00 返程顺路傣族园 · 晚上逛街",
+                color: "var(--route-2)",
+                zoom: 11,
+                stops: [
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "08:00 出发",
+                        kind: "stay",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "08:00", text: "一早出发前往中科院热带植物园" }
+                        ]
+                    },
+                    {
+                        name: "中科院西双版纳热带植物园",
+                        time: "09:30–14:00",
+                        kind: "highlight",
+                        drive: "驾驶约 1 小时 20 分",
+                        lat: 21.9300, lng: 101.2530,
+                        activities: [
+                            { time: "09:30", text: "开始听私人导游讲解，逛西区奇花异卉园、王莲池等" },
+                            { time: "12:00", text: "在植物园或勐仑镇吃午饭" }
+                        ],
+                        note: "勐腊县勐仑镇"
+                    },
+                    {
+                        name: "西双版纳傣族园",
+                        time: "14:00 后返程顺路",
+                        kind: "highlight",
+                        drive: "驾驶约 45 分钟",
+                        lat: 21.8495, lng: 100.9465,
+                        activities: [
+                            { time: "下午", text: "返程路上顺便去傣族园，逛曼将、曼春满等傣族村寨" }
+                        ],
+                        note: "景洪市勐罕镇"
+                    },
+                    {
+                        name: "景洪市区逛街",
+                        time: "晚上",
+                        drive: "驾驶约 40 分钟",
+                        lat: 22.0080, lng: 100.7990,
+                        activities: [
+                            { time: "晚上", text: "回城逛街、吃晚饭" }
+                        ]
+                    },
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "晚上回到",
+                        kind: "stay",
+                        drive: "驾驶约 20 分钟",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "晚上", text: "返回喜来登休息" }
+                        ]
+                    }
+                ]
+            },
+            {
+                date: "12/29",
+                weekday: "周二",
+                title: "野象谷与曼养广异记花卉园",
+                meta: "上午北上野象谷 · 下午回程顺路曼养广异记花卉园",
+                color: "var(--route-3)",
+                zoom: 12,
+                stops: [
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "上午出发",
+                        kind: "stay",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "上午", text: "早餐后自驾前往野象谷" }
+                        ]
+                    },
+                    {
+                        name: "野象谷",
+                        time: "上午–中午",
+                        kind: "highlight",
+                        drive: "驾驶约 50 分钟",
+                        lat: 22.1705, lng: 100.8585,
+                        activities: [
+                            { time: "上午", text: "走高空观象栈道，看亚洲象、大象学校和雨林景观" },
+                            { time: "中午", text: "景区附近吃午饭" }
+                        ],
+                        note: "景洪市勐养镇"
+                    },
+                    {
+                        name: "曼养广异记花卉园",
+                        time: "下午",
+                        kind: "highlight",
+                        drive: "驾驶约 40 分钟",
+                        lat: 22.0010, lng: 100.7885,
+                        activities: [
+                            { time: "下午", text: "返程顺路逛曼养广异记花卉园，看热带花卉与园林" }
+                        ],
+                        note: "景洪市曼养广片区"
+                    },
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "傍晚回到",
+                        kind: "stay",
+                        drive: "驾驶约 20 分钟",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "傍晚", text: "回酒店休息，晚上酒店或市区用餐" }
+                        ]
+                    }
+                ]
+            },
+            {
+                date: "12/30",
+                weekday: "周三",
+                title: "基诺山雨林徒步与曼贺纳古寨",
+                meta: "上午至午后基诺山雨林徒步 · 下午回程逛曼贺纳古寨",
+                color: "var(--route-4)",
+                zoom: 12,
+                stops: [
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "上午出发",
+                        kind: "stay",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "上午", text: "早餐后穿好防滑鞋，自驾前往基诺山" }
+                        ]
+                    },
+                    {
+                        name: "基诺山雨林徒步",
+                        time: "上午–午后",
+                        kind: "highlight",
+                        drive: "驾驶约 55 分钟",
+                        lat: 22.0320, lng: 101.0050,
+                        activities: [
+                            { time: "上午", text: "跟随向导进行基诺山雨林徒步、溪流溯溪与雨林体验" },
+                            { time: "中午", text: "途中享用雨林简餐或基诺族风味餐" }
+                        ],
+                        note: "景洪市基诺山乡"
+                    },
+                    {
+                        name: "曼贺纳古寨",
+                        time: "下午",
+                        kind: "highlight",
+                        drive: "驾驶约 45 分钟",
+                        lat: 21.9640, lng: 100.7680,
+                        activities: [
+                            { time: "下午", text: "回程顺路逛曼贺纳古寨，看传统傣族干栏式竹楼、喝茶歇脚" }
+                        ],
+                        note: "景洪市嘎洒镇，离酒店很近"
+                    },
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "傍晚回到",
+                        kind: "stay",
+                        drive: "驾驶约 10 分钟",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "傍晚", text: "回酒店冲洗放松，泡温泉解乏" }
+                        ]
+                    }
+                ]
+            },
+            {
+                date: "12/31",
+                weekday: "周四",
+                title: "酒店休闲，晚上星光夜市跨年",
+                meta: "白天喜来登酒店活动 · 晚上告庄星光夜市跨年",
+                color: "var(--route-5)",
+                zoom: 13,
+                stops: [
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "白天",
+                        kind: "stay",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "白天", text: "在酒店慢节奏活动，泳池、温泉、放空休息" }
+                        ]
+                    },
+                    {
+                        name: "星光夜市",
+                        time: "晚上跨年",
+                        kind: "highlight",
+                        drive: "驾驶约 25 分钟",
+                        lat: 22.0128, lng: 100.8205,
+                        activities: [
+                            { time: "晚上", text: "在告庄西双景星光夜市逛夜市、吃小吃，迎接新年跨年" }
+                        ],
+                        note: "告庄西双景大金塔旁"
+                    },
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "跨年后回到",
+                        kind: "stay",
+                        drive: "驾驶约 25 分钟",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "跨年后", text: "返回酒店休息" }
+                        ]
+                    }
+                ]
+            },
+            {
+                date: "1/1",
+                weekday: "周五",
+                title: "退房还车，返程离开",
+                meta: "酒店早餐退房 · 嘎洒机场还车返程",
+                color: "var(--route-6)",
+                zoom: 13,
+                stops: [
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "上午退房",
+                        kind: "stay",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "上午", text: "睡个懒觉吃早餐，收拾行李办理退房" }
+                        ]
+                    },
+                    {
+                        name: "西双版纳嘎洒国际机场",
+                        time: "还车离开",
+                        drive: "驾驶约 15 分钟",
+                        lat: 21.9739, lng: 100.7596,
+                        activities: [
+                            { time: "离开", text: "机场还车、办理值机，结束西双版纳跨年行程" }
+                        ]
+                    }
+                ]
+            }
+        ]);
+
+        const map = TripRender.createMap("map", [22.00, 100.92], 10);
+
+        const tabsEl = document.getElementById("dayTabs");
+        const summaryEl = document.getElementById("daySummary");
+        const glanceEl = document.getElementById("glance");
+        const itineraryEl = document.getElementById("itinerary");
+        const detailTitleEl = document.getElementById("detailTitle");
+        const detailNoteEl = document.getElementById("detailNote");
+        const routeStatEl = document.getElementById("routeStat");
+        let routeLines = [];
+        let markers = [];
+        let activeDay = 0;
+
+        TripRender.createDayTabs(tabsEl, days, renderDay);
+
+        function focusStop(index, { scroll = false } = {}) {
+            TripRender.focusStop({
+                map,
+                markers,
+                itineraryEl,
+                index,
+                zoom: days[activeDay].zoom || 12,
+                scroll
+            });
+        }
+
+        TripRender.bindStopClicks([glanceEl, itineraryEl], focusStop);
+
+        async function renderDay(dayIndex) {
+            activeDay = dayIndex;
+            const day = days[dayIndex];
+            TripRender.selectDayTab(tabsEl, dayIndex);
+            summaryEl.innerHTML = "";
+            detailTitleEl.textContent = day.title || "";
+            detailNoteEl.textContent = day.meta || "";
+            glanceEl.innerHTML = "";
+            itineraryEl.innerHTML = "";
+            markers.forEach((marker) => marker.remove());
+            markers = [];
+            routeLines.forEach((line) => line.remove());
+            routeLines = [];
+
+            const coords = day.stops.map((stop) => [stop.lat, stop.lng]);
+
+            markers = TripRender.renderStops({
+                map,
+                stops: day.stops,
+                color: day.color,
+                glanceEl,
+                itineraryEl
+            });
+
+            const fallback = L.polyline(coords, {
+                color: day.color,
+                weight: 4,
+                opacity: 0.82,
+                dashArray: "8, 8"
+            }).addTo(map);
+            routeLines.push(fallback);
+            map.fitBounds(fallback.getBounds().pad(0.18));
+            await TripRouting.road({
+                map,
+                day,
+                coords,
+                lines: routeLines,
+                fallback,
+                isCurrent: () => activeDay === dayIndex,
+                statEl: routeStatEl
+            });
+        }
+
+        renderDay(0);
+    </script>
+    <script src="../../js/trip-chrome.js"></script>
+</body>
+</html>
