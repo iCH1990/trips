@@ -38,8 +38,8 @@
                 <span class="stat">中科院植物园</span>
                 <span class="stat">傣族园</span>
                 <span class="stat">野象谷</span>
-                <span class="stat">曼养广花卉园</span>
-                <span class="stat">基诺山徒步</span>
+                <span class="stat">曼掌村</span>
+                <span class="stat">太阳河森林公园</span>
                 <span class="stat">曼贺纳</span>
                 <span class="stat">跨年</span>
                     </div>
@@ -76,7 +76,7 @@
             </div>
             <div class="detail-scroll">
                 <ol class="timeline" id="itinerary"></ol>
-                <p class="hint">全程连住西双版纳云投喜来登大酒店，落地嘎洒机场租车自驾。路线按 OSRM 驾驶估算，实际以当地路况为准。</p>
+                <p class="hint">全程连住西双版纳云投喜来登大酒店，落地嘎洒机场租车自驾。出行日统一 07:30 起床、餐厅早餐后 08:00 出发。30 日北上普洱太阳河，单程约 1.5–2 小时。路线按 OSRM 驾驶估算，实际以当地路况为准。</p>
             </div>
         </section>
     </div>
@@ -156,17 +156,19 @@
                 date: "12/28",
                 weekday: "周一",
                 title: "中科院热带植物园与傣族园，晚上逛街",
-                meta: "08:00 出发 · 09:30 私人导游讲解 · 12:00 午饭 · 14:00 返程顺路傣族园 · 晚上逛街",
+                meta: "07:30 起床 · 餐厅早餐后 08:00 出发 · 09:30 私人导游讲解 · 12:00 午饭 · 14:00 返程顺路傣族园 · 晚上逛街",
                 color: "var(--route-2)",
                 zoom: 11,
                 stops: [
                     {
                         name: "西双版纳云投喜来登大酒店",
-                        time: "08:00 出发",
+                        time: "07:30 起床 · 08:00 出发",
                         kind: "stay",
                         lat: 21.9548, lng: 100.7355,
                         activities: [
-                            { time: "08:00", text: "一早出发前往中科院热带植物园" }
+                            { time: "07:30", text: "起床" },
+                            { time: "早餐", text: "在酒店餐厅吃早餐" },
+                            { time: "08:00", text: "出发前往中科院热带植物园" }
                         ]
                     },
                     {
@@ -216,51 +218,76 @@
             {
                 date: "12/29",
                 weekday: "周二",
-                title: "野象谷与曼养广异记花卉园",
-                meta: "上午北上野象谷 · 下午回程顺路曼养广异记花卉园",
+                title: "野象谷喂象，曼掌村体验，曼养广傣王宴",
+                meta: "08:00 出发野象谷 · 喂象互动与科普午餐 · 蛇蜥园蝴蝶园与民俗演出 · 15:00 曼掌村 · 晚傣王宴与夜市",
                 color: "var(--route-3)",
                 zoom: 12,
                 stops: [
                     {
                         name: "西双版纳云投喜来登大酒店",
-                        time: "上午出发",
+                        time: "07:30 起床 · 08:00 出发",
                         kind: "stay",
                         lat: 21.9548, lng: 100.7355,
                         activities: [
-                            { time: "上午", text: "早餐后自驾前往野象谷" }
+                            { time: "07:30", text: "起床" },
+                            { time: "早餐", text: "在酒店餐厅吃早餐" },
+                            { time: "08:00", text: "出发前往野象谷" }
                         ]
                     },
                     {
                         name: "野象谷",
-                        time: "上午–中午",
+                        time: "上午–15:00",
                         kind: "highlight",
                         drive: "驾驶约 50 分钟",
                         lat: 22.1705, lng: 100.8585,
                         activities: [
-                            { time: "上午", text: "走高空观象栈道，看亚洲象、大象学校和雨林景观" },
-                            { time: "中午", text: "景区附近吃午饭" }
+                            { time: "上午", text: "参加大象喂食互动" },
+                            { time: "午餐", text: "边吃午餐边听大象科普" },
+                            { time: "饭后", text: "继续逛蛇蜥园和蝴蝶园，并在雨林小剧场看民俗演出" },
+                            { time: "15:00", text: "景区行程结束，出发去曼掌村" }
                         ],
                         note: "景洪市勐养镇"
                     },
                     {
-                        name: "曼养广异记花卉园",
+                        name: "曼掌村",
                         time: "下午",
                         kind: "highlight",
-                        drive: "驾驶约 40 分钟",
-                        lat: 22.0010, lng: 100.7885,
+                        drive: "驾驶约 25 分钟",
+                        lat: 22.1176, lng: 100.8447,
                         activities: [
-                            { time: "下午", text: "返程顺路逛曼养广异记花卉园，看热带花卉与园林" }
+                            { time: "下午", text: "做昆虫标本、体验古法织布，最后买一些热带水果干" }
                         ],
-                        note: "景洪市曼养广片区"
+                        note: "景洪市勐养镇"
+                    },
+                    {
+                        name: "曼养广傣王宴",
+                        time: "晚餐",
+                        kind: "highlight",
+                        drive: "驾驶约 45 分钟",
+                        lat: 21.9779, lng: 100.8127,
+                        activities: [
+                            { time: "晚餐", text: "吃傣王宴，看席间演出，并参与每桌祝酒词互动" }
+                        ],
+                        note: "景洪市曼养广村 · 近曼贺纳"
+                    },
+                    {
+                        name: "星光夜市",
+                        time: "饭后",
+                        drive: "驾驶约 15 分钟",
+                        lat: 22.0128, lng: 100.8205,
+                        activities: [
+                            { time: "饭后", text: "逛一下夜市，随后返回酒店" }
+                        ],
+                        note: "告庄西双景"
                     },
                     {
                         name: "西双版纳云投喜来登大酒店",
-                        time: "傍晚回到",
+                        time: "晚上回到",
                         kind: "stay",
-                        drive: "驾驶约 20 分钟",
+                        drive: "驾驶约 25 分钟",
                         lat: 21.9548, lng: 100.7355,
                         activities: [
-                            { time: "傍晚", text: "回酒店休息，晚上酒店或市区用餐" }
+                            { time: "晚上", text: "返回喜来登休息" }
                         ]
                     }
                 ]
@@ -268,51 +295,65 @@
             {
                 date: "12/30",
                 weekday: "周三",
-                title: "基诺山雨林徒步与曼贺纳古寨",
-                meta: "上午至午后基诺山雨林徒步 · 下午回程逛曼贺纳古寨",
+                title: "普洱太阳河森林公园与野鸭塘咖啡庄园",
+                meta: "08:00 北上普洱 · 太阳河动物互动 · 途中餐厅午饭与特色咖啡 · 小熊猫 · 15:00 野鸭塘咖啡庄园 · 晚普大鱼庄",
                 color: "var(--route-4)",
-                zoom: 12,
+                zoom: 10,
                 stops: [
                     {
                         name: "西双版纳云投喜来登大酒店",
-                        time: "上午出发",
+                        time: "07:30 起床 · 08:00 出发",
                         kind: "stay",
                         lat: 21.9548, lng: 100.7355,
                         activities: [
-                            { time: "上午", text: "早餐后穿好防滑鞋，自驾前往基诺山" }
+                            { time: "07:30", text: "起床" },
+                            { time: "早餐", text: "在酒店餐厅吃早餐" },
+                            { time: "08:00", text: "出发前往普洱太阳河森林公园" }
                         ]
                     },
                     {
-                        name: "基诺山雨林徒步",
-                        time: "上午–午后",
+                        name: "太阳河森林公园",
+                        time: "上午–15:00",
                         kind: "highlight",
-                        drive: "驾驶约 55 分钟",
-                        lat: 22.0320, lng: 101.0050,
+                        drive: "驾驶约 1 小时 40 分",
+                        lat: 22.6100, lng: 101.1000,
                         activities: [
-                            { time: "上午", text: "跟随向导进行基诺山雨林徒步、溪流溯溪与雨林体验" },
-                            { time: "中午", text: "途中享用雨林简餐或基诺族风味餐" }
+                            { time: "上午", text: "园内与动物互动，小浣熊最推荐" },
+                            { time: "中午", text: "在途中的餐厅吃饭，喝特色咖啡" },
+                            { time: "饭后", text: "去看小熊猫" },
+                            { time: "15:00", text: "公园行程结束，前往附近咖啡庄园" }
                         ],
-                        note: "景洪市基诺山乡"
+                        note: "普洱市思茅区倚象镇"
                     },
                     {
-                        name: "曼贺纳古寨",
+                        name: "野鸭塘咖啡庄园",
                         time: "下午",
                         kind: "highlight",
-                        drive: "驾驶约 45 分钟",
-                        lat: 21.9640, lng: 100.7680,
+                        drive: "驾驶约 25 分钟",
+                        lat: 22.5947, lng: 100.9905,
                         activities: [
-                            { time: "下午", text: "回程顺路逛曼贺纳古寨，看传统傣族干栏式竹楼、喝茶歇脚" }
+                            { time: "下午", text: "体验咖啡采摘和制作，买一些咖啡工艺品" }
                         ],
-                        note: "景洪市嘎洒镇，离酒店很近"
+                        note: "普洱市思茅区南屏镇大开河村大鸭塘小组"
+                    },
+                    {
+                        name: "普大鱼庄",
+                        time: "晚餐",
+                        drive: "附近约 5 分钟",
+                        lat: 22.5955, lng: 100.9885,
+                        activities: [
+                            { time: "晚餐", text: "在附近的普大鱼庄吃地道农家菜" }
+                        ],
+                        note: "野鸭塘咖啡庄园旁"
                     },
                     {
                         name: "西双版纳云投喜来登大酒店",
-                        time: "傍晚回到",
+                        time: "饭后回到",
                         kind: "stay",
-                        drive: "驾驶约 10 分钟",
+                        drive: "驾驶约 1 小时 40 分",
                         lat: 21.9548, lng: 100.7355,
                         activities: [
-                            { time: "傍晚", text: "回酒店冲洗放松，泡温泉解乏" }
+                            { time: "饭后", text: "返回景洪喜来登休息" }
                         ]
                     }
                 ]
@@ -320,30 +361,74 @@
             {
                 date: "12/31",
                 weekday: "周四",
-                title: "酒店休闲，晚上星光夜市跨年",
-                meta: "白天喜来登酒店活动 · 晚上告庄星光夜市跨年",
+                title: "曼贺纳与舂舂小屋，酒店陶艺，滨江夜市跨年",
+                meta: "08:00 出发曼贺纳 · 中午舂舂小屋 · 下午酒店陶艺与下水 · 晚泼水广场傣十二 · 滨江夜市跨年",
                 color: "var(--route-5)",
                 zoom: 13,
                 stops: [
                     {
                         name: "西双版纳云投喜来登大酒店",
-                        time: "白天",
+                        time: "07:30 起床 · 08:00 出发",
                         kind: "stay",
                         lat: 21.9548, lng: 100.7355,
                         activities: [
-                            { time: "白天", text: "在酒店慢节奏活动，泳池、温泉、放空休息" }
+                            { time: "07:30", text: "起床" },
+                            { time: "早餐", text: "在酒店餐厅吃早餐" },
+                            { time: "08:00", text: "出发前往曼贺纳" }
                         ]
                     },
                     {
-                        name: "星光夜市",
-                        time: "晚上跨年",
+                        name: "曼贺纳",
+                        time: "上午",
                         kind: "highlight",
-                        drive: "驾驶约 25 分钟",
-                        lat: 22.0128, lng: 100.8205,
+                        drive: "驾驶约 10 分钟",
+                        lat: 21.9640, lng: 100.7680,
                         activities: [
-                            { time: "晚上", text: "在告庄西双景星光夜市逛夜市、吃小吃，迎接新年跨年" }
+                            { time: "上午", text: "逛曼贺纳古寨，看传统傣族干栏式竹楼与村寨风貌" }
                         ],
-                        note: "告庄西双景大金塔旁"
+                        note: "景洪市嘎洒镇，离酒店很近"
+                    },
+                    {
+                        name: "舂舂小屋",
+                        time: "中午",
+                        drive: "驾驶约 10 分钟",
+                        lat: 21.9650, lng: 100.7580,
+                        activities: [
+                            { time: "中午", text: "去嘎洒镇曼真村吃舂舂小屋，体验地道风情" }
+                        ],
+                        note: "嘎洒镇曼真村 · 曼真民族文化园"
+                    },
+                    {
+                        name: "西双版纳云投喜来登大酒店",
+                        time: "下午",
+                        kind: "stay",
+                        drive: "驾驶约 10 分钟",
+                        lat: 21.9548, lng: 100.7355,
+                        activities: [
+                            { time: "下午", text: "回酒店体验民俗活动陶艺制作，再下水玩一会儿" },
+                            { time: "傍晚", text: "回房稍微休整" }
+                        ]
+                    },
+                    {
+                        name: "傣十二",
+                        time: "晚餐",
+                        drive: "驾驶约 25 分钟",
+                        lat: 22.0028, lng: 100.8067,
+                        activities: [
+                            { time: "晚餐", text: "去泼水广场一带吃傣十二" }
+                        ],
+                        note: "景洪市泼水广场附近"
+                    },
+                    {
+                        name: "滨江夜市",
+                        time: "饭后跨年",
+                        kind: "highlight",
+                        drive: "步行或短途",
+                        lat: 22.0049, lng: 100.8089,
+                        activities: [
+                            { time: "饭后", text: "在滨江夜市逛逛，游览跨年活动" }
+                        ],
+                        note: "景洪市滨江大道一带"
                     },
                     {
                         name: "西双版纳云投喜来登大酒店",
@@ -361,17 +446,19 @@
                 date: "1/1",
                 weekday: "周五",
                 title: "退房还车，返程离开",
-                meta: "酒店早餐退房 · 嘎洒机场还车返程",
+                meta: "07:30 起床 · 餐厅早餐后退房 · 嘎洒机场还车返程",
                 color: "var(--route-6)",
                 zoom: 13,
                 stops: [
                     {
                         name: "西双版纳云投喜来登大酒店",
-                        time: "上午退房",
+                        time: "07:30 起床 · 退房",
                         kind: "stay",
                         lat: 21.9548, lng: 100.7355,
                         activities: [
-                            { time: "上午", text: "睡个懒觉吃早餐，收拾行李办理退房" }
+                            { time: "07:30", text: "起床" },
+                            { time: "早餐", text: "在酒店餐厅吃早餐" },
+                            { time: "早饭后", text: "收拾行李办理退房" }
                         ]
                     },
                     {
@@ -387,7 +474,7 @@
             }
         ]);
 
-        const map = TripRender.createMap("map", [22.00, 100.92], 10);
+        const map = TripRender.createMap("map", [22.20, 100.95], 9);
 
         const tabsEl = document.getElementById("dayTabs");
         const summaryEl = document.getElementById("daySummary");
